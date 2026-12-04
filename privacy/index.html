@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polityka prywatności – Nagrany</title>
+<meta name="description" content="Zasady przetwarzania i automatycznego usuwania danych w systemie Nagrany (nagrany.org.pl).">
+<link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://nagrany.github.io/privacy/">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/assets/img/icon.svg" alt="">Nagrany</a>
+    <nav aria-label="Nawigacja">
+      <a href="/">Strona główna</a>
+      <a href="/en/">English</a>
+    </nav>
+    <button class="pill" id="theme" type="button">◐ automatyczny</button>
+  </div>
+</header>
+
+<main class="wrap prose">
+  <h1>Polityka prywatności i retencja danych</h1>
+  <p class="lead">Nagrany przetwarza nagrania wideo i dane wyłącznie w zakresie niezbędnym do przygotowania i wysłania zawiadomienia o wykroczeniu drogowym na wskazanie użytkownika.</p>
+
+  <h2>1. Dane świadka w aplikacji Android</h2>
+  <ul>
+    <li>Imię i nazwisko, adres do korespondencji, numer telefonu oraz adres e-mail są przechowywane wyłącznie lokalnie w pamięci urządzenia (Jetpack DataStore).</li>
+    <li>Dane te są wysyłane do backendu dopiero po jawnym naciśnięciu przycisku „Zatwierdź i wyślij na Policję”.</li>
+  </ul>
+
+  <h2>2. Nagrania wideo i automatyczne usuwanie (24 h)</h2>
+  <ul>
+    <li>Przesłane nagrania przód/tył są analizowane w celu wykrycia wykroczenia, rozpoznania pojazdu i zmontowania klipu dowodowego poniżej 13,5&nbsp;MB.</li>
+    <li>Po zmianie statusu zgłoszenia na <code>SENT</code> scheduler retencji po upływie <code>RETENTION_HOURS</code> (domyślnie 24 godziny) automatycznie usuwa z dysku pliki wideo oraz czyści dane osobowe zgłoszenia z bazy SQLite.</li>
+  </ul>
+
+  <h2>3. Usługi zewnętrzne i samodzielny hosting</h2>
+  <ul>
+    <li>Backend wykorzystuje Gemini API (analiza wideo/klatki), opcjonalnie Plate Recognizer (odczyt tablic rejestracyjnych), Nominatim OpenStreetMap (geokodowanie współrzędnych) oraz serwer SMTP do dostarczenia wiadomości do właściwej KWP/KSP.</li>
+    <li>Projekt jest open-source: każdy może uruchomić własną instancję backendu i wskazać jej adres w ustawieniach aplikacji.</li>
+  </ul>
+
+  <p>Kontakt: <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a></p>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>Nagrany (nagrany.org.pl)</div>
+    <div class="footer-links">
+      <a href="/">Strona główna</a>
+      <a href="https://github.com/nagrany/nagrany">GitHub</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>

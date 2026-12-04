@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagrany – Zgłoś wykroczenie z wideorejestratora na Policję</title>
+<meta name="description" content="Aplikacja na Androida i backend AI do zgłaszania wykroczeń drogowych z wideorejestratora (przód/tył) bezpośrednio do właściwej KWP/KSP Policji.">
+<link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-512.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://nagrany.github.io/">
+<link rel="alternate" hreflang="pl" href="https://nagrany.github.io/">
+<link rel="alternate" hreflang="en" href="https://nagrany.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://nagrany.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nagrany">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://nagrany.github.io/">
+<meta property="og:title" content="Nagrany – Nagranie z wideorejestratora → gotowe zawiadomienie na Policję">
+<meta property="og:description" content="Automatyczna analiza AI, rozpoznawanie tablic i marki pojazdu, montaż klipu przód+tył poniżej 13.5 MB, sprawdzenie OC w UFG i wysyłka do właściwej KWP/KSP.">
+<meta property="og:image" content="https://nagrany.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nagrany – Zgłoś wykroczenie z wideorejestratora na Policję">
+<meta name="twitter:description" content="Automatyczna analiza AI, montaż wideo FFmpeg, sprawdzenie OC w UFG i wysyłka na skrzynkę Stop Agresji Drogowej.">
+<meta name="twitter:image" content="https://nagrany.github.io/assets/img/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Nagrany",
+  "url": "https://nagrany.github.io/",
+  "description": "System zgłaszania wykroczeń drogowych z wideorejestratora na Policję (Android + backend Go/AI/FFmpeg).",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": ["Android", "Linux"],
+  "inLanguage": ["pl", "en"],
+  "image": "https://nagrany.github.io/assets/img/og-image.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "PLN"
+  }
+}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/assets/img/icon.svg" alt="">Nagrany</a>
+    <nav aria-label="Sekcje">
+      <a href="#jak-dziala">Jak to działa</a>
+      <a href="#funkcje">Funkcje</a>
+      <a href="#architektura">Architektura</a>
+      <a href="#faq">Pytania</a>
+    </nav>
+    <a class="pill" href="/en/" hreflang="en" lang="en" data-lang="en">English</a>
+    <button class="pill" id="theme" type="button">◐ automatyczny</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="rec-dot"></span> Stop Agresji Drogowej · nagrany.org.pl</div>
+        <h1>Nagranie z wideorejestratora. Gotowe zawiadomienie w 3 minuty.</h1>
+        <p class="lead">Wgraj plik z kamery samochodowej (przód i tył). System przytnie kluczowy fragment poniżej 13,5&nbsp;MB, rozpozna pojazd i tablicę, ustali lokalizację oraz przygotuje formalnego maila do właściwej komendy Policji.</p>
+        <p class="privacy-line">Dane świadka zostają w telefonie do chwili wysyłki. Po 24&nbsp;h od nadania serwer automatycznie usuwa wideo i dane osobowe.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/nagrany/nagrany">Kod źródłowy na GitHubie</a>
+          <a class="btn" href="https://github.com/nagrany/nagrany/blob/main/API_CONTRACT.md">Kontrakt API</a>
+        </div>
+      </div>
+
+      <aside class="mock-card" aria-label="Przykładowy podgląd zgłoszenia w aplikacji Nagrany">
+        <div class="mock-top">
+          <span class="mock-id">inc_01J9X8K2M4N5P6Q7</span>
+          <span class="badge-ok">● READY_FOR_REVIEW</span>
+        </div>
+        <div class="mock-video">
+          <div class="mock-video-top">
+            <span class="mock-cam-tag"><span class="rec-dot"></span> BOTH_PIP · 18.5s</span>
+            <div class="mock-pip">REAR CAM</div>
+          </div>
+          <div class="mock-osd">
+            <span>2026-12-04 14:22:10</span>
+            <span>52.4168°N 21.1812°E</span>
+          </div>
+        </div>
+        <div class="mock-fields">
+          <div class="mock-field">
+            <small>Pojazd sprawcy</small>
+            <strong><span class="plate">WW12345</span> · Skoda Octavia</strong>
+          </div>
+          <div class="mock-field">
+            <small>Kwalifikacja prawna</small>
+            <strong>art. 86b § 1 pkt 1 KW</strong>
+          </div>
+          <div class="mock-field full">
+            <small>Adresat · Miejsce zdarzenia</small>
+            <strong>KSP Warszawa · ul. Konstytucji 3 Maja 15, Radzymin</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section id="jak-dziala">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Od karty pamięci do skrzynki KWP/KSP w czterech krokach</h2>
+        <p>Bez ręcznego przycinania wideo na komputerze, szukania adresów e-mail komend ani przepisywania paragrafów.</p>
+      </div>
+      <div class="grid four">
+        <article class="card">
+          <div class="step-num">1</div>
+          <h3>Wybierz nagrania</h3>
+          <p>Dodaj wideo z telefonu lub Dysku Google. Aplikacja automatycznie paruje pliki przód/tył z konwencji 70mai (<code>*_F.mp4</code> i <code>*_R.mp4</code>).</p>
+        </article>
+        <article class="card">
+          <div class="step-num">2</div>
+          <h3>Analiza AI i montaż</h3>
+          <p>Gemini 2.5 Flash wskazuje moment wykroczenia i dobiera tryb kamer, a FFmpeg montuje klip dowodowy poniżej <code>13,5 MB</code>.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">3</div>
+          <h3>Zweryfikuj i sprawdź OC</h3>
+          <p>Popraw zakres cięcia w odtwarzaczu ExoPlayer, zweryfikuj odczyt tablicy i jednym kliknięciem sprawdź polisę OC sprawcy w bazie UFG.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">4</div>
+          <h3>Wyślij na Policję</h3>
+          <p>System wysyła formalne zawiadomienie z załączonym wideo i nagłówkiem <code>Reply-To</code> na adres właściwej KWP lub KSP.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="funkcje">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Zaprojektowane pod realia polskich dróg i wymogi komend</h2>
+        <p>Każdy element potoku odpowiada konkretnemu problemowi przy zgłaszaniu agresji drogowej.</p>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <h3>Kamery przód + tył (PiP / sekwencja)</h3>
+          <p>Obsługa trybów <code>FRONT</code>, <code>REAR</code>, <code>BOTH_SEQUENTIAL</code> oraz <code>BOTH_PIP</code> (obraz w obrazie) z możliwością szybkiej korekty na osi czasu.</p>
+        </article>
+        <article class="card">
+          <h3>Kaskada rozpoznawania pojazdu</h3>
+          <p>Wycięcie pełnej klatki z oryginału, odczyt tablic przez Plate Recognizer (<code>regions=pl</code>) oraz fallback i rozpoznanie marki/modelu/koloru przez Gemini Vision.</p>
+        </article>
+        <article class="card">
+          <h3>Limit rozmiaru pod policyjne SMTP</h3>
+          <p>Automatyczne obliczanie docelowego bitrate’u w FFmpeg gwarantuje, że załącznik <code>evidence.mp4</code> zmieści się poniżej 13,5&nbsp;MB.</p>
+        </article>
+        <article class="card">
+          <h3>GPS z MP4 lub paska OSD</h3>
+          <p>Ekstrakcja współrzędnych przez <code>ffprobe</code> lub odczyt wizualny z paska OSD 70mai, geokodowanie Nominatim OSM i dobór jednej z 16 KWP + KSP.</p>
+        </article>
+        <article class="card">
+          <h3>Asystent OC w UFG</h3>
+          <p>Wbudowany <code>WebView</code> w aplikacji otwiera portal UFG z wypełnionym numerem tablicy, zostawiając użytkownikowi jedynie kliknięcie CAPTCHA.</p>
+        </article>
+        <article class="card">
+          <h3>Automatyczna retencja 24 h</h3>
+          <p>Scheduler na serwerze usuwa pliki wideo oraz dane osobowe zgłoszenia po upływie <code>RETENTION_HOURS</code> od potwierdzonej wysyłki.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="architektura">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Otwarte monorepo: Android + Go + wspólny kontrakt API</h2>
+        <p>Oba komponenty komunikują się przez podpisane HMAC-SHA256 REST API zdefiniowane w jednym źródle prawdy.</p>
+      </div>
+      <div class="grid two">
+        <article class="card">
+          <h3>Backend (<code>backend/</code>)</h3>
+          <p>Lekki serwer HTTP w Go z wbudowaną kolejką zadań w SQLite (tryb WAL bez CGo), workerami w goroutines, integracją Gemini File API, Plate Recognizer, FFmpeg i wysyłką SMTP TLS.</p>
+          <div class="tags">
+            <span class="tag">Go 1.23+</span>
+            <span class="tag">SQLite (modernc)</span>
+            <span class="tag">FFmpeg / ffprobe</span>
+            <span class="tag">Gemini 2.5 Flash</span>
+            <span class="tag">Docker Compose</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Aplikacja Android (<code>android/</code>)</h3>
+          <p>Natywna aplikacja w Kotlinie i Jetpack Compose (Material 3) w architekturze MVVM z wysyłką w tle przez WorkManager, bazą Room, DataStore i strumieniowym podglądem ExoPlayer.</p>
+          <div class="tags">
+            <span class="tag">Kotlin 2.0+</span>
+            <span class="tag">Jetpack Compose M3</span>
+            <span class="tag">Hilt · Room · WorkManager</span>
+            <span class="tag">Media3 ExoPlayer</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Najczęstsze pytania</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Czy Nagrany omija CAPTCHA na stronie UFG?</summary>
+          <p>Nie. Moduł UFG otwiera oficjalną stronę w widoku <code>WebView</code> wyłącznie po to, aby ułatwić przeniesienie numeru rejestracyjnego i odczytanie wyniku z formularza — użytkownik zawsze samodzielnie rozwiązuje CAPTCHA i zatwierdza wyszukiwanie.</p>
+        </details>
+        <details class="faq">
+          <summary>Co dzieje się z moimi danymi świadka i nagraniami?</summary>
+          <p>Dane świadka (imię, nazwisko, adres, telefon, e-mail) są zapisywane lokalnie w telefonie w Jetpack DataStore i przekazywane do serwera dopiero w momencie zatwierdzenia wysyłki. Po 24 godzinach od wysłania wiadomości na Policję backend automatycznie usuwa wideo oraz dane osobowe.</p>
+        </details>
+        <details class="faq">
+          <summary>Czy mogę uruchomić własną instancję backendu?</summary>
+          <p>Tak. Katalog <code>backend/</code> zawiera plik <code>Dockerfile</code> oraz <code>docker-compose.yml</code> z zainstalowanym FFmpeg. Adres serwera API można zmienić bezpośrednio w ustawieniach aplikacji Android.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>Nagrany (nagrany.org.pl) · Oprogramowanie open-source</div>
+    <div class="footer-links">
+      <a href="https://github.com/nagrany/nagrany">GitHub</a>
+      <a href="https://github.com/nagrany/nagrany/blob/main/API_CONTRACT.md">API Contract</a>
+      <a href="/privacy/">Prywatność</a>
+      <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>

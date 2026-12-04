@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nagrany – Report dashcam traffic violations to the Polish Police</title>
+<meta name="description" content="Open-source Android app and Go/AI/FFmpeg backend for reporting dashcam traffic violations directly to Polish Police headquarters (KWP/KSP).">
+<link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
+<link rel="apple-touch-icon" href="/assets/img/icon-512.png">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="canonical" href="https://nagrany.github.io/en/">
+<link rel="alternate" hreflang="pl" href="https://nagrany.github.io/">
+<link rel="alternate" hreflang="en" href="https://nagrany.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://nagrany.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nagrany">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:url" content="https://nagrany.github.io/en/">
+<meta property="og:title" content="Nagrany – Dashcam footage to ready-to-send Police report">
+<meta property="og:description" content="AI violation detection, ALPR + Gemini Vision vehicle recognition, FFmpeg front/rear clip composition under 13.5 MB, UFG insurance lookup, and automated KWP/KSP dispatch.">
+<meta property="og:image" content="https://nagrany.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/en/"><img src="/assets/img/icon.svg" alt="">Nagrany</a>
+    <nav aria-label="Sections">
+      <a href="#workflow">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="pill" href="/" hreflang="pl" lang="pl" data-lang="pl">Polski</a>
+    <button class="pill" id="theme" type="button">◐ automatic</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="rec-dot"></span> Stop Agresji Drogowej · nagrany.org.pl</div>
+        <h1>Dashcam footage. A complete Police report in 3 minutes.</h1>
+        <p class="lead">Upload front and rear dashcam clips from your phone. Nagrany trims the evidence under 13.5&nbsp;MB, identifies the vehicle and license plate, resolves the address, and dispatches a formal report to the right Polish Police headquarters.</p>
+        <p class="privacy-line">Witness details stay on-device until you submit. Videos and personal data are automatically purged 24&nbsp;h after dispatch.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="https://github.com/nagrany/nagrany">Source on GitHub</a>
+          <a class="btn" href="https://github.com/nagrany/nagrany/blob/main/API_CONTRACT.md">API Contract</a>
+        </div>
+      </div>
+
+      <aside class="mock-card" aria-label="Sample Nagrany report preview">
+        <div class="mock-top">
+          <span class="mock-id">inc_01J9X8K2M4N5P6Q7</span>
+          <span class="badge-ok">● READY_FOR_REVIEW</span>
+        </div>
+        <div class="mock-video">
+          <div class="mock-video-top">
+            <span class="mock-cam-tag"><span class="rec-dot"></span> BOTH_PIP · 18.5s</span>
+            <div class="mock-pip">REAR CAM</div>
+          </div>
+          <div class="mock-osd">
+            <span>2026-12-04 14:22:10</span>
+            <span>52.4168°N 21.1812°E</span>
+          </div>
+        </div>
+        <div class="mock-fields">
+          <div class="mock-field">
+            <small>Vehicle</small>
+            <strong><span class="plate">WW12345</span> · Skoda Octavia</strong>
+          </div>
+          <div class="mock-field">
+            <small>Legal qualification</small>
+            <strong>art. 86b § 1 pkt 1 KW</strong>
+          </div>
+          <div class="mock-field full">
+            <small>Recipient · Location</small>
+            <strong>KSP Warszawa · ul. Konstytucji 3 Maja 15, Radzymin</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <section id="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>From dashcam clip to KWP/KSP inbox in four steps</h2>
+        <p>No desktop video editor, no manual bitrate tuning, and no hunting for regional Police e-mail addresses.</p>
+      </div>
+      <div class="grid four">
+        <article class="card">
+          <div class="step-num">1</div>
+          <h3>Pick recordings</h3>
+          <p>Select clips from local storage or Google Drive. Front/rear 70mai files (<code>*_F.mp4</code> / <code>*_R.mp4</code>) are paired automatically.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">2</div>
+          <h3>AI analysis &amp; trim</h3>
+          <p>Gemini 2.5 Flash locates the violation, picks the camera layout, and FFmpeg composes an evidence clip below <code>13.5 MB</code>.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">3</div>
+          <h3>Review &amp; check UFG</h3>
+          <p>Preview in ExoPlayer, adjust trim or PiP mode, verify plate/make/model, and optionally check motor insurance in UFG.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">4</div>
+          <h3>Send to Police</h3>
+          <p>Dispatches a formal Polish notice with the attached <code>evidence.mp4</code> and your <code>Reply-To</code> address to the right KWP/KSP.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Built for real dashcam workflows</h2>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <h3>Dual-camera modes</h3>
+          <p>Supports <code>FRONT</code>, <code>REAR</code>, <code>BOTH_SEQUENTIAL</code>, and <code>BOTH_PIP</code> (picture-in-picture) with on-demand recomposition.</p>
+        </article>
+        <article class="card">
+          <h3>Cascading ALPR + Vision</h3>
+          <p>Extracts full-res frames at the clearest second, queries Plate Recognizer (<code>regions=pl</code>), and falls back to Gemini 2.5 Flash Vision.</p>
+        </article>
+        <article class="card">
+          <h3>Automatic 24h retention</h3>
+          <p>Background cleanup deletes video files and witness personal data once <code>RETENTION_HOURS</code> elapses after successful dispatch.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Open monorepo: Android + Go + shared API contract</h2>
+      </div>
+      <div class="grid two">
+        <article class="card">
+          <h3>Backend (<code>backend/</code>)</h3>
+          <p>Go HTTP server with SQLite WAL job queue, goroutine workers, Gemini File API integration, Plate Recognizer, FFmpeg composer, Nominatim geocoder, and TLS SMTP mailer.</p>
+          <div class="tags">
+            <span class="tag">Go 1.23+</span>
+            <span class="tag">SQLite (modernc)</span>
+            <span class="tag">FFmpeg</span>
+            <span class="tag">Docker Compose</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Android App (<code>android/</code>)</h3>
+          <p>Native Kotlin + Jetpack Compose (Material 3) MVVM app with WorkManager background uploads, Room history, DataStore preferences, and Media3 ExoPlayer.</p>
+          <div class="tags">
+            <span class="tag">Kotlin 2.0+</span>
+            <span class="tag">Compose M3</span>
+            <span class="tag">Hilt · Room</span>
+            <span class="tag">ExoPlayer</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Can I self-host the backend?</summary>
+          <p>Yes. The <code>backend/</code> directory includes a <code>Dockerfile</code> and <code>docker-compose.yml</code> with FFmpeg preinstalled, and the Android app lets you point to any custom API base URL in Settings.</p>
+        </details>
+        <details class="faq">
+          <summary>How is privacy handled?</summary>
+          <p>Witness personal details remain stored locally in Android DataStore until you explicitly submit a report. On the server, videos and personal fields are automatically removed 24 hours after dispatch.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>Nagrany (nagrany.org.pl) · Open-source software</div>
+    <div class="footer-links">
+      <a href="https://github.com/nagrany/nagrany">GitHub</a>
+      <a href="https://github.com/nagrany/nagrany/blob/main/API_CONTRACT.md">API Contract</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>
