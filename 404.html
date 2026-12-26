@@ -7,6 +7,7 @@
 <meta name="description" content="Ta strona nie istnieje.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f7fb">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b111b">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <script>try{var t=localStorage.getItem("nagranyTheme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
@@ -18,21 +19,27 @@
 <a class="skip" href="#main">Przejdź do treści</a>
 <header class="wrap top">
   <a class="logo" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nagrany</a>
-  <a class="tool" href="/en/" hreflang="en" lang="en">English</a>
+  <a class="tool" href="/en/" hreflang="en" lang="en"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/img/icons.svg#globe"/></svg>English</a>
   <button class="tool" id="theme" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.25a8.75 8.75 0 0 1 0 17.5z" fill="currentColor"/></svg></button>
 </header>
 
 <main id="main" tabindex="-1" class="wrap prose">
   <h1>Nie ma takiej strony</h1>
   <p class="lead">Adres jest nieprawidłowy albo strona została przeniesiona.</p>
-  <a class="btn" href="/">Przejdź na stronę główną</a>
+  <a class="btn" href="/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/img/icons.svg#home"/></svg>Przejdź na stronę główną</a>
   <p lang="en">This page does not exist. <a href="/en/">Go to the English homepage</a>.</p>
 </main>
 
 <footer class="wrap foot">
+  <nav aria-label="Stopka">
+    <a href="/#jak-to-dziala"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/img/icons.svg#play"/></svg>Jak to działa</a>
+    <a href="/#kontrola"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Ty decydujesz</a>
+    <a href="/#koszt"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/img/icons.svg#tag"/></svg>Koszt</a>
+    <a href="/#pytania"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/img/icons.svg#help"/></svg>Pytania</a>
+    <a href="/privacy/"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/img/icons.svg#lock"/></svg>Polityka prywatności</a>
+    <a href="mailto:kontakt@nagrany.org.pl"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="/assets/img/icons.svg#mail"/></svg>kontakt@nagrany.org.pl</a>
+  </nav>
   <p>Nagrany to niezależny projekt, niepowiązany z&nbsp;Policją.</p>
-  <a href="/privacy/">Prywatność</a>
-  <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a>
 </footer>
 </body>
 </html>
