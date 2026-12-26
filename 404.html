@@ -3,23 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 – Nie znaleziono strony | Nagrany</title>
+<title>Nie ma takiej strony – Nagrany</title>
+<meta name="description" content="Ta strona nie istnieje.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b111b">
 <link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("nagranyTheme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<meta name="robots" content="noindex">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="/"><img src="/assets/img/icon.svg" alt="">Nagrany</a>
-    <nav><a href="/">Strona główna</a></nav>
-    <button class="pill" id="theme" type="button">◐ automatyczny</button>
-  </div>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="wrap top">
+  <a class="logo" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nagrany</a>
+  <a class="tool" href="/en/" hreflang="en" lang="en">English</a>
+  <button class="tool" id="theme" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.25a8.75 8.75 0 0 1 0 17.5z" fill="currentColor"/></svg></button>
 </header>
-<main class="wrap prose">
-  <h1>404</h1>
-  <p class="lead">Nie znaleziono tej strony.</p>
-  <p><a class="btn primary" href="/">Wróć na stronę główną</a></p>
+
+<main id="main" tabindex="-1" class="wrap prose">
+  <h1>Nie ma takiej strony</h1>
+  <p class="lead">Adres jest nieprawidłowy albo strona została przeniesiona.</p>
+  <a class="btn" href="/">Przejdź na stronę główną</a>
+  <p lang="en">This page does not exist. <a href="/en/">Go to the English homepage</a>.</p>
 </main>
-<script src="/assets/app.js"></script>
+
+<footer class="wrap foot">
+  <p>Nagrany to niezależny projekt, niepowiązany z&nbsp;Policją.</p>
+  <a href="/privacy/">Prywatność</a>
+  <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a>
+</footer>
 </body>
 </html>

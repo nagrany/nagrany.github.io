@@ -1,50 +1,45 @@
+// Motyw: systemowy, ciemny albo jasny. Wybór zostaje w tej przeglądarce.
 (function () {
-  var STORAGE_KEY = "nagranyTheme";
-  var LANG_KEY = "nagranyLang";
-  var btn = document.getElementById("theme");
+  var KEY = "nagranyTheme";
   var root = document.documentElement;
-  var lang = root.lang === "en" ? "en" : "pl";
+  var button = document.getElementById("theme");
+  var names = root.lang === "en"
+    ? { auto: "Theme: system", dark: "Theme: dark", light: "Theme: light" }
+    : { auto: "Motyw: systemowy", dark: "Motyw: ciemny", light: "Motyw: jasny" };
 
-  var labels = {
-    pl: { auto: "◐ automatyczny", light: "☀ jasny", dark: "☾ ciemny" },
-    en: { auto: "◐ automatic", light: "☀ light", dark: "☾ dark" }
-  };
-
-  function applyTheme(mode) {
-    if (mode === "light" || mode === "dark") {
-      root.setAttribute("data-theme", mode);
-    } else {
-      root.removeAttribute("data-theme");
-      mode = "auto";
+  function read() {
+    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+  }
+  function apply(mode) {
+    if (mode === "dark" || mode === "light") root.setAttribute("data-theme", mode);
+    else { root.removeAttribute("data-theme"); mode = "auto"; }
+    if (button) {
+      button.setAttribute("aria-label", names[mode]);
+      button.title = names[mode];
     }
-    if (btn) {
-      btn.textContent = labels[lang][mode];
-    }
+    return mode;
   }
 
-  var saved = null;
-  try {
-    saved = localStorage.getItem(STORAGE_KEY);
-  } catch (e) {}
-  applyTheme(saved || "auto");
-
-  if (btn) {
-    btn.addEventListener("click", function () {
-      var current = root.getAttribute("data-theme") || "auto";
-      var next = current === "auto" ? "dark" : current === "dark" ? "light" : "auto";
+  var mode = apply(read());
+  if (button) {
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      mode = apply(mode === "auto" ? "dark" : mode === "dark" ? "light" : "auto");
       try {
-        if (next === "auto") localStorage.removeItem(STORAGE_KEY);
-        else localStorage.setItem(STORAGE_KEY, next);
-      } catch (e) {}
-      applyTheme(next);
+        if (mode === "auto") localStorage.removeItem(KEY);
+        else localStorage.setItem(KEY, mode);
+      } catch (e) { /* tryb prywatny: motyw działa do zamknięcia karty */ }
     });
   }
 
-  document.querySelectorAll("[data-lang]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      try {
-        localStorage.setItem(LANG_KEY, link.getAttribute("data-lang"));
-      } catch (e) {}
-    });
-  });
+  // Przewijane kroki muszą dać się przesunąć także strzałkami, ale tylko wtedy, gdy się nie mieszczą.
+  var scroller = document.querySelector(".scroller");
+  if (scroller) {
+    var update = function () {
+      if (scroller.scrollWidth > scroller.clientWidth + 1) scroller.setAttribute("tabindex", "0");
+      else scroller.removeAttribute("tabindex");
+    };
+    update();
+    addEventListener("resize", update);
+  }
 })();

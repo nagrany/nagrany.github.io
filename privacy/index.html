@@ -4,57 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polityka prywatności – Nagrany</title>
-<meta name="description" content="Zasady przetwarzania i automatycznego usuwania danych w systemie Nagrany (nagrany.org.pl).">
+<meta name="description" content="Jakie dane przetwarza Nagrany, komu je przekazuje i kiedy je usuwa.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b111b">
 <link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("nagranyTheme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
 <link rel="canonical" href="https://nagrany.github.io/privacy/">
+<link rel="alternate" hreflang="pl" href="https://nagrany.github.io/privacy/">
+<link rel="alternate" hreflang="en" href="https://nagrany.github.io/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://nagrany.github.io/privacy/">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="/"><img src="/assets/img/icon.svg" alt="">Nagrany</a>
-    <nav aria-label="Nawigacja">
-      <a href="/">Strona główna</a>
-      <a href="/en/">English</a>
-    </nav>
-    <button class="pill" id="theme" type="button">◐ automatyczny</button>
-  </div>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="wrap top">
+  <a class="logo" href="/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nagrany</a>
+  <a class="tool" href="/en/privacy/" hreflang="en" lang="en">English</a>
+  <button class="tool" id="theme" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.25a8.75 8.75 0 0 1 0 17.5z" fill="currentColor"/></svg></button>
 </header>
 
-<main class="wrap prose">
-  <h1>Polityka prywatności i retencja danych</h1>
-  <p class="lead">Nagrany przetwarza nagrania wideo i dane wyłącznie w zakresie niezbędnym do przygotowania i wysłania zawiadomienia o wykroczeniu drogowym na wskazanie użytkownika.</p>
-
-  <h2>1. Dane świadka w aplikacji Android</h2>
+<main id="main" tabindex="-1" class="wrap prose">
+  <h1>Polityka prywatności</h1>
+  <p class="lead">Przetwarzamy tylko to, co jest potrzebne, aby przygotować zgłoszenie i&nbsp;wysłać je tam, gdzie wskażesz.</p>
+  <p>Usługa nie jest jeszcze publicznie dostępna. Pełne dane administratora danych podamy tutaj przed jej uruchomieniem.</p>
+  <h2>Twoje dane</h2>
   <ul>
-    <li>Imię i nazwisko, adres do korespondencji, numer telefonu oraz adres e-mail są przechowywane wyłącznie lokalnie w pamięci urządzenia (Jetpack DataStore).</li>
-    <li>Dane te są wysyłane do backendu dopiero po jawnym naciśnięciu przycisku „Zatwierdź i wyślij na Policję”.</li>
+    <li>Imię i&nbsp;nazwisko, adres, telefon i&nbsp;e-mail zapisujemy na Twoim urządzeniu: w&nbsp;aplikacji albo w&nbsp;przeglądarce. Na serwer trafiają dopiero z&nbsp;wysłanym zgłoszeniem.</li>
+    <li>Policja dostaje je w&nbsp;treści zgłoszenia. Twój e-mail podajemy jako adres do odpowiedzi.</li>
+    <li>Nie zakładasz konta z&nbsp;hasłem. Rozpoznajemy Cię po losowym identyfikatorze, który w&nbsp;przeglądarce jest zapisany w&nbsp;pliku cookie.</li>
+    <li>Adres IP wykorzystujemy do ochrony przed nadużyciami.</li>
+    <li>Nie używamy reklam ani narzędzi śledzących.</li>
   </ul>
-
-  <h2>2. Nagrania wideo i automatyczne usuwanie (24 h)</h2>
+  <h2>Nagrania</h2>
   <ul>
-    <li>Przesłane nagrania przód/tył są analizowane w celu wykrycia wykroczenia, rozpoznania pojazdu i zmontowania klipu dowodowego poniżej 13,5&nbsp;MB.</li>
-    <li>Po zmianie statusu zgłoszenia na <code>SENT</code> scheduler retencji po upływie <code>RETENTION_HOURS</code> (domyślnie 24 godziny) automatycznie usuwa z dysku pliki wideo oraz czyści dane osobowe zgłoszenia z bazy SQLite.</li>
+    <li>Przesyłasz je na nasz serwer, żeby złożyć z&nbsp;nich klip.</li>
+    <li>W&nbsp;trybie ręcznym nie przekazujemy ich żadnej usłudze AI. Klip składamy na własnym serwerze, a&nbsp;czas i&nbsp;współrzędne odczytujemy z&nbsp;pliku.</li>
+    <li>Gdy wybierzesz analizę AI, wysyłamy do Google Gemini zmniejszoną kopię nagrania i&nbsp;usuwamy ją stamtąd po analizie. Jedną klatkę z&nbsp;pojazdem wysyłamy do Plate Recognizer albo Google Gemini, aby odczytać numer rejestracyjny.</li>
+    <li>Jeśli znamy współrzędne zdarzenia, wysyłamy je do usługi Nominatim (OpenStreetMap), aby podpowiedzieć adres. Nic więcej tam nie trafia.</li>
   </ul>
-
-  <h2>3. Usługi zewnętrzne i samodzielny hosting</h2>
+  <h2>Kiedy usuwamy dane</h2>
   <ul>
-    <li>Backend wykorzystuje Gemini API (analiza wideo/klatki), opcjonalnie Plate Recognizer (odczyt tablic rejestracyjnych), Nominatim OpenStreetMap (geokodowanie współrzędnych) oraz serwer SMTP do dostarczenia wiadomości do właściwej KWP/KSP.</li>
-    <li>Projekt jest open-source: każdy może uruchomić własną instancję backendu i wskazać jej adres w ustawieniach aplikacji.</li>
+    <li>24 godziny po wysłaniu zgłoszenia usuwamy z&nbsp;serwera nagrania, klip i&nbsp;dane osobowe.</li>
+    <li>Jeśli nie wyślesz zgłoszenia, usuwamy je po 7 dniach bez zmian.</li>
+    <li>Pliki z&nbsp;niedokończonego przesyłania usuwamy po 24 godzinach.</li>
+    <li>Zostaje tylko wpis bez nagrań i&nbsp;danych osobowych, żeby zgłoszenie było widać w&nbsp;historii.</li>
+    <li>Wiadomość wysłana na Policję zostaje u&nbsp;niej. Nie możemy jej cofnąć ani usunąć.</li>
   </ul>
-
-  <p>Kontakt: <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a></p>
+  <h2>Płatności i&nbsp;powiadomienia</h2>
+  <ul>
+    <li>Za pakiet płacisz przelewem. W&nbsp;tytule wpisujesz tylko krótki kod, bez danych osobowych.</li>
+    <li>Bank powiadamia nas o&nbsp;wpłacie. Informacje o&nbsp;wpłatach, których nie umiemy dopasować, usuwamy po 30 dniach.</li>
+    <li>Jeśli włączysz powiadomienia w&nbsp;przeglądarce, zapisujemy adres jej usługi powiadomień. Treść powiadomień nie zawiera danych osobowych.</li>
+  </ul>
+  <h2>Ta strona</h2>
+  <ul>
+    <li>Działa w&nbsp;usłudze GitHub Pages, więc GitHub widzi adres IP odwiedzających.</li>
+    <li>Nie używa plików cookie. Wybrany motyw zapisuje tylko w&nbsp;Twojej przeglądarce.</li>
+  </ul>
+  <h2>Twoje prawa</h2>
+  <ul>
+    <li>Możesz zapytać, jakie Twoje dane mamy, oraz poprosić o&nbsp;ich poprawienie lub usunięcie.</li>
+    <li>Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych.</li>
+  </ul>
+  <p>W&nbsp;sprawach prywatności pisz na adres <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a></p>
 </main>
 
-<footer>
-  <div class="wrap footer-row">
-    <div>Nagrany (nagrany.org.pl)</div>
-    <div class="footer-links">
-      <a href="/">Strona główna</a>
-      <a href="https://github.com/nagrany/nagrany">GitHub</a>
-    </div>
-  </div>
+<footer class="wrap foot">
+  <p>Nagrany to niezależny projekt, niepowiązany z&nbsp;Policją.</p>
+  <a href="/privacy/">Prywatność</a>
+  <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a>
 </footer>
-<script src="/assets/app.js"></script>
 </body>
 </html>

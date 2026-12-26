@@ -1,26 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="Nagrany — zgłaszanie wykroczeń drogowych z wideorejestratora">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B121D"/>
-      <stop offset="100%" stop-color="#13223A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-label="Nagrany. Masz to nagrane.">
+  <defs><linearGradient id="badge" x2="0" y2="1"><stop stop-color="#1D4A8A"/><stop offset="1" stop-color="#143360"/></linearGradient><linearGradient id="under"><stop stop-color="#102f60"/><stop offset=".42" stop-color="#102f60" stop-opacity=".94"/><stop offset=".68" stop-color="#102f60" stop-opacity="0"/></linearGradient></defs>
+  <rect width="1280" height="320" fill="#102f60"/>
+  <svg width="1280" height="320" viewBox="-150 128 640 160" preserveAspectRatio="xMidYMid slice" fill="none">
+<defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#1b4585"/><stop offset=".46" stop-color="#669ce3"/><stop offset=".62" stop-color="#ffcfaf"/>
     </linearGradient>
-    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1D4A8A"/>
-      <stop offset="100%" stop-color="#143360"/>
+    <linearGradient id="fade">
+      <stop stop-color="#102f60"/><stop offset=".48" stop-color="#102f60" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="road" x2="0" y2="1">
+      <stop stop-color="#455e89"/><stop offset="1" stop-color="#0b2040"/>
+    </linearGradient>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#f0f8ff"/><stop offset=".42" stop-color="#96bff3"/><stop offset="1" stop-color="#3c65a5"/>
+    </linearGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#ff635b" stop-opacity=".46"/><stop offset="1" stop-color="#f65a5a" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="windows" width="12" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 5h6" stroke="#a4caff" stroke-width="2" opacity=".55"/>
+    </pattern>
+    <g id="lamp">
+      <path d="M0 0v-117q0-12-10-12h-20" stroke="#142f55" stroke-width="4"/>
+      <path d="M-34-127h20" stroke="#ffe8be" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="tree" fill="#163969">
+      <path d="M0 0v-70" stroke="#163969" stroke-width="7"/>
+      <circle cy="-56" r="24"/><circle cx="-16" cy="-39" r="20"/><circle cx="18" cy="-44" r="19"/>
+    </g>
   </defs>
-  <rect width="1280" height="320" fill="url(#bg)"/>
-  <rect x="0.5" y="0.5" width="1279" height="319" fill="none" stroke="#223552"/>
-  <path d="M980 320 L1110 180 L1145 180 L1060 320 Z" fill="#182B47" opacity="0.55"/>
-  <path d="M1115 320 L1172 180 L1182 180 L1148 320 Z" fill="#EF4444" opacity="0.22"/>
-  <g transform="translate(120 72)">
-    <rect width="176" height="176" rx="40" fill="url(#badge)" stroke="#2F62AB" stroke-width="2"/>
-    <rect x="34" y="52" width="108" height="72" rx="14" fill="none" stroke="#FFFFFF" stroke-width="9"/>
-    <circle cx="88" cy="88" r="21" fill="none" stroke="#FFFFFF" stroke-width="8"/>
-    <circle cx="88" cy="88" r="7" fill="#FFFFFF"/>
-    <circle cx="122" cy="69" r="6.5" fill="#EF4444"/>
+  <path fill="url(#sky)" d="M0 0h640v200H0z"/>
+  <circle cx="468" cy="127" r="41" fill="#ffe5c5"/>
+  <path d="M74 87h182l-56-6h-46zm328 12h156l-72-4zM310 66h73l-42-2z" fill="#b5d5ff" opacity=".6"/>
+  <path fill="#547bab" d="M0 185v-71h169V92h33v25h13v-11h19v33h29v-38h17v24h16v16h27v-19h32v29h16v-14h26v-23h19v37h21v-21h41v-16h49V92h45v40h68v53z"/>
+  <path fill="#355b94" d="M92 183V85h70V70h39v105h15v-25h90v-34h23v36h18v-14h19v32h49v-15h25v-14h31v13h19V94h29v39h14V69l44-14v81h20V97h43v86z"/>
+  <path fill="url(#windows)" d="M166 78h28v63h-28zm329 24h18v30h-18zm45-27h29v43h-29z"/>
+  <!-- Pylon and cables of the bridge -->
+  <g stroke="#c3d8f6" stroke-width="1.5" opacity=".8">
+    <path d="M284 40 170 174m115-120-95 120m96-106-74 106m75-92-54 92m55-78-34 78M287 40l103 134M288 54l86 120M289 68l69 106M290 82l52 92m-51-78 35 78"/>
   </g>
-  <text x="344" y="150" fill="#F8FAFC" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="800" font-size="88" letter-spacing="-1.5">Nagrany</text>
-  <text x="346" y="206" fill="#CBD5E1" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="500" font-size="27">Zgłoś wykroczenie z wideorejestratora na Policję w 3 minuty</text>
-  <text x="346" y="246" fill="#7C93B4" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="400" font-size="21">nagrany.org.pl · AI video trim · ALPR · UFG OC · KWP / KSP dispatch</text>
+  <path d="m272 177 10-145h6l15 145h-10l-8-112-3 112" fill="#315384"/>
+  <path d="m287 32 16 145" stroke="#b3d3fa" stroke-width="3"/>
+  <path d="M0 169h640v26H0z" fill="#203f72"/>
+  <use href="#tree" x="200" y="185"/><use href="#tree" x="149" y="168"/>
+  <use href="#tree" x="569" y="177"/><use href="#tree" x="615" y="162"/><use href="#tree" x="646" y="170"/>
+  <path d="M0 181h640v119H0z" fill="url(#road)"/>
+  <path d="m290 184-290 53v63h76l231-116zm175 0 175 71v-34l-161-37z" fill="#8caade"/>
+  <path d="M0 160l314 20v6L0 212zm640 4-183 16v6l183 21" fill="#132f58"/>
+  <path d="m0 160 314 20m326-16-183 16" stroke="#aec9ed" stroke-width="3"/>
+  <use href="#lamp" x="597" y="188"/>
+  <use href="#lamp" transform="translate(513 182) scale(.56)"/>
+  <use href="#lamp" transform="translate(474 182) scale(.35)"/>
+  <use href="#lamp" transform="translate(230 184) scale(-.71 .71)"/>
+  <use href="#lamp" transform="translate(296 182) scale(-.37 .37)"/>
+  <path fill="#a2c2eb" d="m337 187-8 9h6l6-9zm-18 20-20 21h10l16-21zm-39 42-49 51h24l39-51zm145-62 7 9h6l-9-9zm15 20 17 21h11l-21-21zm33 42 39 51h24l-49-51z"/>
+  <path fill="url(#beam)" d="m343 217-39 82h36l17-82zm63 0 12 82h41l-39-82z"/>
+  <!-- Car in the centre lane -->
+  <g transform="translate(381 189)">
+    <ellipse cy="31" rx="66" ry="6" fill="#091931" opacity=".7"/>
+    <path d="M-50 13h18v19h-18zm83 0h17v19H33zM-41-6h-15q-5-9 2-9h9zm82 0h15q5-9-2-9h-9z" fill="#091931"/>
+    <path d="m-51 17 1-19 9-9 9-19q3-6 10-6h44q7 0 10 6l9 19 9 9 1 19-4 9h-94z" fill="url(#body)"/>
+    <path d="m-36-11 8-18q1-3 6-3h44q5 0 6 3l8 18z" fill="#142e55"/>
+    <path d="M-28-28h52l-42 6-15 6z" fill="#3c6293"/>
+    <path d="M-10-30h20" stroke="#ff6763" stroke-width="3"/>
+    <path d="M-49-3q49 6 98 0v6l-16 8h-66l-16-8zM-49 16l17 4h64l17-4-3 11h-92z" fill="#163561"/>
+    <path d="m-48-2 29 4 5 5h-20l-14-4zm96 0L19 2l-5 5h20l14-4z" fill="#ff484a"/>
+    <path d="m-45 0 20 3m70-3L25 3" stroke="#ffb28e" stroke-width="2"/>
+    <rect x="-13" y="9" width="26" height="8" rx="1" fill="#eef6ff"/>
+    <path d="M-11 10v6" stroke="#2e61a7" stroke-width="3"/>
+  </g>
+  <path fill="url(#fade)" d="M0 0h640v300H0z"/>
+  </svg>
+  <rect width="1280" height="320" fill="url(#under)"/>
+  <g transform="translate(72 84) scale(0.296875)">
+    <rect width="512" height="512" rx="116" fill="url(#badge)"/>
+    <path d="M108 186v-38a40 40 0 0 1 40-40h38M326 108h38a40 40 0 0 1 40 40v38M404 326v38a40 40 0 0 1-40 40h-38M186 404h-38a40 40 0 0 1-40-40v-38" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round"/>
+    <circle cx="256" cy="256" r="88" fill="none" stroke="#fff" stroke-width="24"/>
+    <circle cx="256" cy="256" r="52" fill="#EF4444"/>
+    <rect width="512" height="512" rx="116" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="8"/>
+  </g>
+  <text x="260" y="160" fill="#fff" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="800" font-size="84" letter-spacing="-2.5">Nagrany</text>
+  <text x="264" y="214" fill="#dce7f7" font-family="Inter, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-weight="500" font-size="31" letter-spacing="0">Zgłoszenia z kamerki samochodowej</text>
 </svg>

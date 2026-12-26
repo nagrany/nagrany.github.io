@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nagrany – Report dashcam traffic violations to the Polish Police</title>
-<meta name="description" content="Open-source Android app and Go/AI/FFmpeg backend for reporting dashcam traffic violations directly to Polish Police headquarters (KWP/KSP).">
+<title>Nagrany: report a traffic offence from your dashcam</title>
+<meta name="description" content="Turn dashcam footage into a traffic offence report. Review it and decide whether to send it to the Polish Police.">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f7fb">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b111b">
 <link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
-<link rel="apple-touch-icon" href="/assets/img/icon-512.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("nagranyTheme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
 <link rel="canonical" href="https://nagrany.github.io/en/">
 <link rel="alternate" hreflang="pl" href="https://nagrany.github.io/">
 <link rel="alternate" hreflang="en" href="https://nagrany.github.io/en/">
@@ -17,187 +21,172 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pl_PL">
 <meta property="og:url" content="https://nagrany.github.io/en/">
-<meta property="og:title" content="Nagrany – Dashcam footage to ready-to-send Police report">
-<meta property="og:description" content="AI violation detection, ALPR + Gemini Vision vehicle recognition, FFmpeg front/rear clip composition under 13.5 MB, UFG insurance lookup, and automated KWP/KSP dispatch.">
+<meta property="og:title" content="Nagrany: report a traffic offence from your dashcam">
+<meta property="og:description" content="Turn dashcam footage into a traffic offence report. Review it and decide whether to send it to the Polish Police.">
 <meta property="og:image" content="https://nagrany.github.io/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nagrany. Got it on camera.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Nagrany", "url": "https://nagrany.github.io/en/", "inLanguage": "en", "description": "Turn dashcam footage into a traffic offence report. Review it and decide whether to send it to the Polish Police."}</script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="/en/"><img src="/assets/img/icon.svg" alt="">Nagrany</a>
-    <nav aria-label="Sections">
-      <a href="#workflow">How it works</a>
-      <a href="#features">Features</a>
-      <a href="#architecture">Architecture</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="pill" href="/" hreflang="pl" lang="pl" data-lang="pl">Polski</a>
-    <button class="pill" id="theme" type="button">◐ automatic</button>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="logo" href="/en/"><img src="/assets/img/icon.svg" alt="" width="34" height="34">Nagrany</a>
+  <nav aria-label="On this page"><a href="#how-it-works">How it works</a><a href="#control">You decide</a><a href="#cost">Cost</a><a href="#questions">Questions</a></nav>
+  <a class="tool" href="/" hreflang="pl" lang="pl">Polski</a>
+  <button class="tool" id="theme" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.25a8.75 8.75 0 0 1 0 17.5z" fill="currentColor"/></svg></button>
 </header>
 
-<main>
-  <div class="hero wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow"><span class="rec-dot"></span> Stop Agresji Drogowej · nagrany.org.pl</div>
-        <h1>Dashcam footage. A complete Police report in 3 minutes.</h1>
-        <p class="lead">Upload front and rear dashcam clips from your phone. Nagrany trims the evidence under 13.5&nbsp;MB, identifies the vehicle and license plate, resolves the address, and dispatches a formal report to the right Polish Police headquarters.</p>
-        <p class="privacy-line">Witness details stay on-device until you submit. Videos and personal data are automatically purged 24&nbsp;h after dispatch.</p>
-        <div class="cta-row">
-          <a class="btn primary" href="https://github.com/nagrany/nagrany">Source on GitHub</a>
-          <a class="btn" href="https://github.com/nagrany/nagrany/blob/main/API_CONTRACT.md">API Contract</a>
-        </div>
-      </div>
-
-      <aside class="mock-card" aria-label="Sample Nagrany report preview">
-        <div class="mock-top">
-          <span class="mock-id">inc_01J9X8K2M4N5P6Q7</span>
-          <span class="badge-ok">● READY_FOR_REVIEW</span>
-        </div>
-        <div class="mock-video">
-          <div class="mock-video-top">
-            <span class="mock-cam-tag"><span class="rec-dot"></span> BOTH_PIP · 18.5s</span>
-            <div class="mock-pip">REAR CAM</div>
-          </div>
-          <div class="mock-osd">
-            <span>2026-12-04 14:22:10</span>
-            <span>52.4168°N 21.1812°E</span>
-          </div>
-        </div>
-        <div class="mock-fields">
-          <div class="mock-field">
-            <small>Vehicle</small>
-            <strong><span class="plate">WW12345</span> · Skoda Octavia</strong>
-          </div>
-          <div class="mock-field">
-            <small>Legal qualification</small>
-            <strong>art. 86b § 1 pkt 1 KW</strong>
-          </div>
-          <div class="mock-field full">
-            <small>Recipient · Location</small>
-            <strong>KSP Warszawa · ul. Konstytucji 3 Maja 15, Radzymin</strong>
-          </div>
-        </div>
-      </aside>
+<main id="main" tabindex="-1" class="wrap">
+  <div class="hero">
+    <div class="hero-text">
+      <p class="rec" aria-hidden="true">REC</p>
+      <h1>Caught on camera.</h1>
+      <p class="lead">Nagrany turns dashcam footage into a traffic offence report. You review it and decide whether to send it to the Polish Police.</p>
+      <a class="btn" href="#how-it-works">See how it works</a>
+      <p class="status">Coming soon: an Android app and a web version at nagrany.org.pl. Both are in Polish.</p>
     </div>
+    <div class="hero-art"><div class="phone"><img src="/assets/img/app-clip.webp" alt="The Nagrany app: a clip from the front camera with the rear view inset, ready to check before sending." width="540" height="1158" fetchpriority="high"></div></div>
   </div>
 
-  <section id="workflow">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>From dashcam clip to KWP/KSP inbox in four steps</h2>
-        <p>No desktop video editor, no manual bitrate tuning, and no hunting for regional Police e-mail addresses.</p>
-      </div>
-      <div class="grid four">
-        <article class="card">
-          <div class="step-num">1</div>
-          <h3>Pick recordings</h3>
-          <p>Select clips from local storage or Google Drive. Front/rear 70mai files (<code>*_F.mp4</code> / <code>*_R.mp4</code>) are paired automatically.</p>
-        </article>
-        <article class="card">
-          <div class="step-num">2</div>
-          <h3>AI analysis &amp; trim</h3>
-          <p>Gemini 2.5 Flash locates the violation, picks the camera layout, and FFmpeg composes an evidence clip below <code>13.5 MB</code>.</p>
-        </article>
-        <article class="card">
-          <div class="step-num">3</div>
-          <h3>Review &amp; check UFG</h3>
-          <p>Preview in ExoPlayer, adjust trim or PiP mode, verify plate/make/model, and optionally check motor insurance in UFG.</p>
-        </article>
-        <article class="card">
-          <div class="step-num">4</div>
-          <h3>Send to Police</h3>
-          <p>Dispatches a formal Polish notice with the attached <code>evidence.mp4</code> and your <code>Reply-To</code> address to the right KWP/KSP.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Built for real dashcam workflows</h2>
-      </div>
-      <div class="grid three">
-        <article class="card">
-          <h3>Dual-camera modes</h3>
-          <p>Supports <code>FRONT</code>, <code>REAR</code>, <code>BOTH_SEQUENTIAL</code>, and <code>BOTH_PIP</code> (picture-in-picture) with on-demand recomposition.</p>
-        </article>
-        <article class="card">
-          <h3>Cascading ALPR + Vision</h3>
-          <p>Extracts full-res frames at the clearest second, queries Plate Recognizer (<code>regions=pl</code>), and falls back to Gemini 2.5 Flash Vision.</p>
-        </article>
-        <article class="card">
-          <h3>Automatic 24h retention</h3>
-          <p>Background cleanup deletes video files and witness personal data once <code>RETENTION_HOURS</code> elapses after successful dispatch.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="architecture">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Open monorepo: Android + Go + shared API contract</h2>
-      </div>
-      <div class="grid two">
-        <article class="card">
-          <h3>Backend (<code>backend/</code>)</h3>
-          <p>Go HTTP server with SQLite WAL job queue, goroutine workers, Gemini File API integration, Plate Recognizer, FFmpeg composer, Nominatim geocoder, and TLS SMTP mailer.</p>
-          <div class="tags">
-            <span class="tag">Go 1.23+</span>
-            <span class="tag">SQLite (modernc)</span>
-            <span class="tag">FFmpeg</span>
-            <span class="tag">Docker Compose</span>
+  <section id="how-it-works" aria-labelledby="how-it-works-h">
+    <h2 id="how-it-works-h">From footage to report in three steps</h2>
+    <p class="intro">On a phone, you swipe from one to the next.</p>
+    <div class="scroller" role="group" aria-labelledby="how-it-works-h">
+      <ol class="shots">
+        <li>
+          <div>
+            <span class="num" aria-hidden="true">1</span>
+            <h3>Add your footage</h3>
+            <p>From the front camera, the rear one or both. We turn it into a short clip that shows the offence.</p>
           </div>
-        </article>
-        <article class="card">
-          <h3>Android App (<code>android/</code>)</h3>
-          <p>Native Kotlin + Jetpack Compose (Material 3) MVVM app with WorkManager background uploads, Room history, DataStore preferences, and Media3 ExoPlayer.</p>
-          <div class="tags">
-            <span class="tag">Kotlin 2.0+</span>
-            <span class="tag">Compose M3</span>
-            <span class="tag">Hilt · Room</span>
-            <span class="tag">ExoPlayer</span>
+          <div class="phone"><img src="/assets/img/app-home.webp" alt="Home screen in Polish, asking “Got it on camera?”, with a button to add a recording." width="540" height="1158" loading="lazy" decoding="async"></div>
+        </li>
+        <li>
+          <div>
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Check the details</h3>
+            <p>AI suggests the number plate, time, place and type of offence. You can also fill everything in yourself.</p>
           </div>
-        </article>
-      </div>
+          <div class="phone"><img src="/assets/img/app-data.webp" alt="The details step in Polish: number plate, date, time and place to check." width="540" height="1158" loading="lazy" decoding="async"></div>
+        </li>
+        <li>
+          <div>
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Send it to the Police</h3>
+            <p>You see the whole report once more, then slide to send. It goes by email, with the clip, to the police headquarters you chose.</p>
+          </div>
+          <div class="phone"><img src="/assets/img/app-send.webp" alt="The sending step in Polish: a summary of the report and a red slide-to-send control." width="540" height="1158" loading="lazy" decoding="async"></div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section id="faq">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Frequently asked questions</h2>
-      </div>
-      <div class="faq-list">
-        <details class="faq">
-          <summary>Can I self-host the backend?</summary>
-          <p>Yes. The <code>backend/</code> directory includes a <code>Dockerfile</code> and <code>docker-compose.yml</code> with FFmpeg preinstalled, and the Android app lets you point to any custom API base URL in Settings.</p>
-        </details>
-        <details class="faq">
-          <summary>How is privacy handled?</summary>
-          <p>Witness personal details remain stored locally in Android DataStore until you explicitly submit a report. On the server, videos and personal fields are automatically removed 24 hours after dispatch.</p>
-        </details>
-      </div>
+  <section class="split" aria-labelledby="editing-h">
+    <div>
+      <h2 id="editing-h">Show what matters</h2>
+      <p class="intro">You prepare the clip in the app. No separate video editor needed.</p>
+      <ul class="features">
+        <li>
+          <h3>Two cameras, one clip</h3>
+          <p>Show the front and rear views together, or one after the other.</p>
+        </li>
+        <li>
+          <h3>Freeze-frame on the plate</h3>
+          <p>Pause the picture and zoom in on a number plate, a sign or a traffic light.</p>
+        </li>
+        <li>
+          <h3>Editing by touch</h3>
+          <p>Slide across the picture to find the right moment. Hold a scene to change the order.</p>
+        </li>
+        <li>
+          <h3>Just the right size</h3>
+          <p>We adjust the quality so the clip stays within the 25&nbsp;MB limit.</p>
+        </li>
+      </ul>
+    </div>
+    <div class="phone"><img src="/assets/img/app-crop.webp" alt="Editing: a bright frame covers a car and its number plate, the rest of the picture is dimmed." width="540" height="1158" loading="lazy" decoding="async"></div>
+  </section>
+
+  <section id="control" aria-labelledby="control-h">
+    <h2 id="control-h">You decide</h2>
+    <ul class="cards">
+      <li>
+        <h3>Nothing leaves without you</h3>
+        <p>The Police only get a report that you have checked and sent.</p>
+      </li>
+      <li>
+        <h3>We suggest the headquarters</h3>
+        <p>It depends on where it happened. You can always pick another.</p>
+      </li>
+      <li>
+        <h3>The signal can drop</h3>
+        <p>Large files upload in parts. After a break, we carry on from where the upload stopped.</p>
+      </li>
+      <li>
+        <h3>Files are gone after 24 hours</h3>
+        <p>That is how soon after sending we delete recordings and personal data from the server. See the <a href="/en/privacy/">privacy policy</a>.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="cost" aria-labelledby="cost-h">
+    <h2 id="cost-h">What it costs</h2>
+    <div class="prices">
+    <div class="price">
+      <strong>PLN&nbsp;0</strong>
+      <h3>You fill in the details yourself</h3>
+      <p>Editing and sending are always free.</p>
+    </div>
+    <div class="price">
+      <strong>3 AI analyses</strong>
+      <h3>Free every month</h3>
+      <p>If you need more, you can buy a package.</p>
+    </div>
+    </div>
+  </section>
+
+  <section id="questions" aria-labelledby="questions-h">
+    <h2 id="questions-h">Questions</h2>
+    <div class="faq">
+    <details>
+      <summary>Can I report an offence anonymously?</summary>
+      <p>No. The Police need to know who is reporting, so you give your full name, address, phone number and email. They may also ask you to testify.</p>
+    </details>
+    <details>
+      <summary>Will AI send anything for me?</summary>
+      <p>No. AI only suggests the details. A report leaves only after you have checked it and sent it.</p>
+    </details>
+    <details>
+      <summary>Do I have to use AI?</summary>
+      <p>No. In manual mode your footage never goes to an AI service, and you type in the details yourself.</p>
+    </details>
+    <details>
+      <summary>What recordings can I use?</summary>
+      <p>MP4 files from a dashcam or a phone. If your dashcam splits footage into parts, we join them in the right order.</p>
+    </details>
+    <details>
+      <summary>Should I keep the original file?</summary>
+      <p>Yes. The Police may ask for the full recording, and we delete files from our server 24 hours after the report is sent.</p>
+    </details>
+    <details>
+      <summary>When will Nagrany be available?</summary>
+      <p>We are working on the first public version. It will be at nagrany.org.pl.</p>
+    </details>
+    <details>
+      <summary>Is Nagrany part of the Police?</summary>
+      <p>No. It is an independent project. Reports go to the official mailboxes of the police headquarters.</p>
+    </details>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap footer-row">
-    <div>Nagrany (nagrany.org.pl) · Open-source software</div>
-    <div class="footer-links">
-      <a href="https://github.com/nagrany/nagrany">GitHub</a>
-      <a href="https://github.com/nagrany/nagrany/blob/main/API_CONTRACT.md">API Contract</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a>
-    </div>
-  </div>
+<footer class="wrap foot">
+  <p>Nagrany is an independent project, not affiliated with the Police.</p>
+  <a href="/en/privacy/">Privacy</a>
+  <a href="mailto:kontakt@nagrany.org.pl">kontakt@nagrany.org.pl</a>
 </footer>
-<script src="/assets/app.js"></script>
 </body>
 </html>
